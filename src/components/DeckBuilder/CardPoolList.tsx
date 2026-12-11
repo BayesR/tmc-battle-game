@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { CardMaster, Legacy } from '../../types/card';
 import { LEGACY_ORDER } from '../../types/card';
 import { DECK_SIZE } from '../../logic/deckRules';
+import { isRebel } from '../../logic/rebel';
 import { CardView } from '../common/CardView';
 import { LegacyBadge } from '../common/LegacyBadge';
 
@@ -15,7 +16,7 @@ const SELECT_CLASS = 'rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 
 
 /**
  * プレイヤーが手持ちカードプールから5枚選ぶためのグリッド。
- * 名前・Legacy・MP・PP・Void有無で絞り込みでき、
+ * 名前・Legacy・MP・PP・Rebel（Void・ギャンブル）有無で絞り込みでき、
  * 表示順は「同Legacyでグループ化 → MP高い順 → PP合計値高い順」に統一している。
  */
 export function CardPoolList({ pool, selectedIds, onToggle }: Props) {
@@ -30,7 +31,7 @@ export function CardPoolList({ pool, selectedIds, onToggle }: Props) {
       if (legacyFilter !== 'ALL' && c.legacy !== legacyFilter) return false;
       if (mpFilter !== 'ALL' && c.monsterPride !== Number(mpFilter)) return false;
       if (ppFilter !== 'ALL' && !c.potentialPoints.some((pp) => pp.legacy === ppFilter)) return false;
-      if (voidOnly && !c.hasVoid) return false;
+      if (voidOnly && !isRebel(c)) return false;
       if (query && !c.name.toLowerCase().includes(query.toLowerCase())) return false;
       return true;
     });
@@ -124,7 +125,7 @@ export function CardPoolList({ pool, selectedIds, onToggle }: Props) {
             borderColor: voidOnly ? '#c026d3' : '#3f3f46',
           }}
         >
-          Void有り
+          Rebel有り
         </button>
       </div>
 

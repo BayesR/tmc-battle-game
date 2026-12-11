@@ -10,7 +10,7 @@
 - **技術**：React + TypeScript + Tailwind CSS + Vite
 - **データ**：`TMC_NPC_CardPool.xlsx`（238種類）をJSON化して使用
 - **判定ロジック**：既存TMC Battle Simulatorの `compareCards`（Root Counter→PP→Void→比較→引分）をそのまま移植
-- **デッキルール**：聖・邪・Void合計3枚まで（Void1枚）／Monster Pride合計15以下
+- **デッキルール**：Rebel Card（Void・ギャンブル）は1枚まで／Rebel＋聖・邪は合計3枚まで（聖・邪のRebelは2枚分）／Monster Pride合計15以下
 
 ### 1.2 画面構成
 | 画面 | 内容 |

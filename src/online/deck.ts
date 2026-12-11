@@ -14,7 +14,7 @@ export type OnlineDeckValidation =
  *   - 文字列IDの配列で、ちょうど5枚
  *   - 同じカードの重複なし
  *   - 全てカードプールに実在するID
- *   - 既存のBATTLE RULES（Monster Pride合計15以下／聖・邪・Voidは合計3枚まで／Voidは1枚まで）
+ *   - 既存のBATTLE RULES（Monster Pride合計15以下／Rebel（Void・ギャンブル）は1枚まで／Rebel＋聖・邪は合計3枚まで）
  *
  * 使えるカードは「カードプール全体」（ストーリーモードの所持カード制限とは無関係）。
  */

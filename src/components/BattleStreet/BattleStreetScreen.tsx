@@ -3,7 +3,7 @@ import type { CardMaster, NpcLevel } from '../../types/card';
 import type { MatchState } from '../../types/game';
 import { loadBattleStreetSave, persistBattleStreetSave, type BattleStreetSave } from '../../logic/battleStreetSave';
 import { generateOpponentRoster, type BattleStreetOpponent } from '../../logic/opponentRoster';
-import { openPack, rollRareWinReward, EAT_EVENT_SCENARIOS } from '../../logic/battleStreetRewards';
+import { openPack, rollReaperWinReward, EAT_EVENT_SCENARIOS } from '../../logic/battleStreetRewards';
 import { BattleScreen } from '../Battle/BattleScreen';
 import { BattleStreetHome } from './BattleStreetHome';
 import { OpponentRosterView } from './OpponentRosterView';
@@ -90,7 +90,7 @@ export function BattleStreetScreen({ pool, onBackToTitle }: Props) {
     let cardReward: CardMaster | null = null;
     let nextOwned = save.ownedCardIds;
     if (won && selectedOpponent.isRare) {
-      cardReward = rollRareWinReward(pool, save.ownedCardIds, bet);
+      cardReward = rollReaperWinReward(pool, save.ownedCardIds, bet);
       nextOwned = Array.from(new Set([...save.ownedCardIds, cardReward.id]));
     }
     const nextBadges = won ? save.badges + bet : save.badges - bet;
@@ -172,6 +172,8 @@ export function BattleStreetScreen({ pool, onBackToTitle }: Props) {
           name: selectedOpponent.name,
           level: selectedOpponent.isRare ? 'Lv4' : (selectedOpponent.key as NpcLevel),
           personality: 'random',
+          // ストリートの死神：REAPER ON THE STREET のギャンブルは発動したら必ず成功する
+          guaranteedGamble: selectedOpponent.isRare,
         }}
         npcDeck={selectedOpponent.deck}
         onMatchOver={handleMatchOver}

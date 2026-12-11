@@ -68,7 +68,19 @@ function buildOpponent(key: OpponentDrawKey, pool: CardMaster[], index: number):
   };
 }
 
+/**
+ * 開発用：開発サーバー（npm run dev）で URL に ?reaper を付けて開くと、1人目をストリートの死神にする。
+ * 本番ビルドでは import.meta.env.DEV が false になるため、この分岐は常に無効（消し忘れても影響しない）。
+ */
+function devForceReaper(): boolean {
+  try {
+    return import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('reaper');
+  } catch {
+    return false;
+  }
+}
+
 /** 対戦相手4名を独立抽選する（1人と対戦するまで再抽選しない想定） */
 export function generateOpponentRoster(pool: CardMaster[]): BattleStreetOpponent[] {
-  return Array.from({ length: 4 }).map((_, i) => buildOpponent(drawOpponentKey(), pool, i));
+  return Array.from({ length: 4 }).map((_, i) => buildOpponent(i === 0 && devForceReaper() ? 'RARE_REAPER' : drawOpponentKey(), pool, i));
 }

@@ -9,6 +9,9 @@ export const PICK_TIME_MS = 60_000;
 /** 結果公開後、両者が「次へ」を押さなくても自動で次へ進むまでの時間（PULL UP演出の約1.5秒を含む） */
 export const REVEAL_AUTO_ADVANCE_MS = 10_000;
 
+/** ギャンブルが発動したラウンドは、コイン演出（約2.5秒）の分だけ自動進行を延ばす */
+export const GAMBLE_REVEAL_EXTRA_MS = 3_000;
+
 /** 切断してから不戦敗になるまでの猶予（この間に戻ってくれば席に復帰できる） */
 export const DISCONNECT_GRACE_MS = 60_000;
 

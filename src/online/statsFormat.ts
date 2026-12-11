@@ -6,13 +6,13 @@
 import type { CardMaster } from '../types/card';
 
 /**
- * カードの表示名。同じ名前で別のカードがある（全162種類の名前のうち69）ため、名前の後ろに
- * 「Legacy・MP・PP・Void」を付けて区別する。例：CHARLIE THE FROG（環・MP1・愛+3・Void）
+ * カードの表示名。同じ名前で別のカードがある（同じ名前のカードが複数ある）ため、名前の後ろに
+ * 「Legacy・MP・PP・Void・Gamble」を付けて区別する。例：CHARLIE THE FROG（環・MP1・愛+3・Void）
  * 現在のカードデータでは、この表記で全カードを区別できる（テストで確認している）。
  */
-export function describeCard(card: Pick<CardMaster, 'name' | 'legacy' | 'monsterPride' | 'potentialPoints' | 'hasVoid'>): string {
+export function describeCard(card: Pick<CardMaster, 'name' | 'legacy' | 'monsterPride' | 'potentialPoints' | 'hasVoid'> & { gambleCoin?: number }): string {
   const pp = card.potentialPoints.filter((p) => p.legacy !== '未使用').map((p) => `${p.legacy}+${p.value}`);
-  const parts = [card.legacy, `MP${card.monsterPride}`, ...pp, ...(card.hasVoid ? ['Void'] : [])];
+  const parts = [card.legacy, `MP${card.monsterPride}`, ...pp, ...(card.hasVoid ? ['Void'] : []), ...((card.gambleCoin ?? 0) > 0 ? [`Gamble${card.gambleCoin}`] : [])];
   return `${card.name}（${parts.join('・')}）`;
 }
 

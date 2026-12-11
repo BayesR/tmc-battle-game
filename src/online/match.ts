@@ -131,12 +131,13 @@ function bothTrue(r: Record<Seat, boolean>): boolean {
 }
 
 /** 両者の選択が揃った時点で、判定して結果を公開する */
-function resolveRound(state: OnlineMatchState): OnlineMatchState {
+function resolveRound(state: OnlineMatchState, ctx: OnlineContext): OnlineMatchState {
   const cardA = state.remaining.A.find((c) => c.instanceId === state.picks.A);
   const cardB = state.remaining.B.find((c) => c.instanceId === state.picks.B);
   if (!cardA || !cardB) return state; // 呼び出し側で両者の選択が有効なことを保証している
 
-  const result = compareCards(cardA, cardB); // 席Aが 'self'
+  // 席Aが 'self'。ギャンブルのコイントスはここ（サーバー）で1回だけ行い、結果を両者に同じ内容で配る
+  const result = compareCards(cardA, cardB, { rng: ctx.rng });
   const roundIndex = state.isSuddenDeath ? state.suddenDeathRounds.length : state.rounds.length;
   const record: RoundRecord = { roundIndex, selfCard: cardA, enemyCard: cardB, result };
 
@@ -236,7 +237,7 @@ export function onlineReducer(state: OnlineMatchState, action: OnlineAction, ctx
 
       const picks = { ...state.picks, [action.seat]: own.instanceId };
       const next = { ...state, picks };
-      return accept(picks.A !== null && picks.B !== null ? resolveRound(next) : next);
+      return accept(picks.A !== null && picks.B !== null ? resolveRound(next, ctx) : next);
     }
 
     case 'TIMEOUT_PICK': {
@@ -248,7 +249,7 @@ export function onlineReducer(state: OnlineMatchState, action: OnlineAction, ctx
           picks[seat] = choices[Math.min(choices.length - 1, Math.floor(ctx.rng() * choices.length))].instanceId;
         }
       }
-      return accept(resolveRound({ ...state, picks }));
+      return accept(resolveRound({ ...state, picks }, ctx));
     }
 
     case 'ACK_REVEAL': {
@@ -316,6 +317,12 @@ export function flipResult(r: CompareResult): CompareResult {
     selfVoidNullifiedEnemyBonus: r.enemyVoidNullifiedSelfBonus,
     enemyVoidNullifiedSelfBonus: r.selfVoidNullifiedEnemyBonus,
   };
+  if (r.gamble) {
+    const g: NonNullable<CompareResult['gamble']> = {};
+    if (r.gamble.enemy) g.self = r.gamble.enemy;
+    if (r.gamble.self) g.enemy = r.gamble.self;
+    flipped.gamble = g;
+  }
   if (r.rootCounterSide) flipped.rootCounterSide = r.rootCounterSide === 'self' ? 'enemy' : 'self';
   return flipped;
 }

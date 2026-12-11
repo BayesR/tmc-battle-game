@@ -8,6 +8,7 @@ import {
   LOBBY_EXPIRE_MS,
   MAX_SPECTATORS,
   PICK_TIME_MS,
+  GAMBLE_REVEAL_EXTRA_MS,
   REVEAL_AUTO_ADVANCE_MS,
 } from './constants';
 import { buildMatchLog, type MatchLogRecord } from './matchLog';
@@ -365,7 +366,8 @@ export class Room {
     d.lobbyExpireAt = phase === 'lobby' ? d.lobbyExpireAt : null;
     d.deckAt = phase === 'deck' ? (d.deckAt ?? now + DECK_TIME_MS) : null;
     d.pickAt = phase === 'pick' ? (d.pickAt ?? now + PICK_TIME_MS) : null;
-    d.revealAt = phase === 'reveal' ? (d.revealAt ?? now + REVEAL_AUTO_ADVANCE_MS) : null;
+    const revealMs = REVEAL_AUTO_ADVANCE_MS + (this.state.lastRound?.result.gamble ? GAMBLE_REVEAL_EXTRA_MS : 0);
+    d.revealAt = phase === 'reveal' ? (d.revealAt ?? now + revealMs) : null;
     d.closeAt = phase === 'finished' ? (d.closeAt ?? now + FINISHED_LINGER_MS) : null;
 
     if (phase === 'finished') d.graceAt = { A: null, B: null };

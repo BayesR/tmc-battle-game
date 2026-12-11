@@ -26,6 +26,8 @@ export interface MatchLogRound {
   w: 'A' | 'B' | 'D';
   /** Root Counterが発動したラウンドのみ 1 */
   rc?: 1;
+  /** ギャンブルが発動したラウンドのみ。席ごとに成功は「+」、失敗は「-」（例：A+ ／ B-）。コインの数はカードIDから分かる */
+  g?: string;
   /** サドンデスのラウンドのみ 1 */
   sd?: 1;
 }
@@ -60,6 +62,11 @@ export function buildMatchLog(state: OnlineMatchState, nowMs: number): MatchLogR
   const toRound = (r: RoundRecord, suddenDeath: boolean): MatchLogRound => {
     const round: MatchLogRound = { a: r.selfCard.id, b: r.enemyCard.id, w: letter(r.result.winner) };
     if (r.result.rootCounter) round.rc = 1;
+    const gambles = [
+      r.result.gamble?.self ? `A${r.result.gamble.self.success ? '+' : '-'}` : null,
+      r.result.gamble?.enemy ? `B${r.result.gamble.enemy.success ? '+' : '-'}` : null,
+    ].filter((x): x is string => x !== null);
+    if (gambles.length > 0) round.g = gambles.join(',');
     if (suddenDeath) round.sd = 1;
     return round;
   };

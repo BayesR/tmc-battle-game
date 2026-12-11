@@ -7,6 +7,7 @@ import { BattleBoard } from './BattleBoard';
 import { OpponentPortrait } from './OpponentPortrait';
 import { HandSelector } from './HandSelector';
 import { RoundResult } from './RoundResult';
+import { useGambleGate } from '../../hooks/useGambleGate';
 
 interface Props {
   selfDeck: CardMaster[];
@@ -18,6 +19,7 @@ interface Props {
 export function BattleScreen({ selfDeck, npc, npcDeck, onMatchOver }: Props) {
   const { state, start, selectCard, pullUp, next } = useBattle(selfDeck, npc, npcDeck);
   const started = useRef(false);
+  const gate = useGambleGate(state.phase === 'reveal' ? state.lastRound : null, state.rounds.length);
 
   useEffect(() => {
     if (!started.current) {
@@ -58,12 +60,12 @@ export function BattleScreen({ selfDeck, npc, npcDeck, onMatchOver }: Props) {
     <div className="flex flex-col gap-4">
       <div className="flex items-start justify-end gap-2">
         <div className="flex-1">
-          <ScoreBoard state={state} />
+          <ScoreBoard state={gate.held ? { ...state, rounds: state.rounds.slice(0, -1) } : state} />
         </div>
         <OpponentPortrait level={state.npc.level} />
       </div>
 
-      <BattleBoard board={state.board} revealIndex={revealIndex} pendingCards={pendingCards} onPullUp={pullUp} />
+      <BattleBoard board={state.board} revealIndex={revealIndex} pendingCards={pendingCards} onPullUp={pullUp} gate={gate} />
 
       {(state.phase === 'select' || state.phase === 'ready') && (
         <div className="flex flex-col gap-2">
@@ -77,7 +79,7 @@ export function BattleScreen({ selfDeck, npc, npcDeck, onMatchOver }: Props) {
       )}
 
       {state.phase === 'reveal' && state.lastRound && (
-        <RoundResult round={state.lastRound} onNext={next} isFinalStep={isFinalStep} />
+        <RoundResult round={state.lastRound} onNext={next} isFinalStep={isFinalStep} gate={gate} />
       )}
     </div>
   );

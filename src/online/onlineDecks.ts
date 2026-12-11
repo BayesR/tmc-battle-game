@@ -1,4 +1,5 @@
 import type { SavedDeck } from '../logic/savedDecks';
+import { migrateCardIds } from '../logic/cardIdAliases';
 
 /**
  * オンライン対戦用の保存済みデッキ（localStorage）。
@@ -14,10 +15,12 @@ export function loadOnlineDecks(): SavedDeck[] {
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (d): d is SavedDeck =>
-        typeof d === 'object' && d !== null && typeof d.id === 'string' && typeof d.name === 'string' && Array.isArray(d.cardIds)
-    );
+    return parsed
+      .filter(
+        (d): d is SavedDeck =>
+          typeof d === 'object' && d !== null && typeof d.id === 'string' && typeof d.name === 'string' && Array.isArray(d.cardIds)
+      )
+      .map((d) => ({ ...d, cardIds: migrateCardIds(d.cardIds) }));
   } catch {
     return [];
   }

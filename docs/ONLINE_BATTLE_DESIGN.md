@@ -57,12 +57,21 @@ lobby ──(2人着席)──> deck ──(2人提出)──> pick ──(2人�
 | 状況 | アクション | 暫定値 |
 |---|---|---|
 | カード選択の時間切れ | `TIMEOUT_PICK`（未選択の席は残りからランダム選択） | 60秒 |
-| 結果公開後、確認が揃わない | `TIMEOUT_REVEAL`（自動で次へ。PULL UP演出の約1.5秒を含む） | 10秒 |
+| 結果公開後、確認が揃わない | `TIMEOUT_REVEAL`（自動で次へ。PULL UP演出の約1.5秒を含む。ギャンブルが発動したラウンドは、コイン演出の分として＋3秒＝13秒） | 10秒 |
 | 切断後に戻らない | `FORFEIT { cause: 'disconnect' }`（不戦敗） | 60秒 |
 | デッキ未提出 | `FORFEIT { cause: 'deck-timeout' }`（不戦敗） | 180秒 |
 | ロビーで相手が参加しない | `ABANDON`（勝者なし。ルーム作成から数える） | 5分 |
 | 対戦の終了後 | ルームを閉じる（全ての接続を切り、以後の参加を断る）。この間に再戦の相談ができる | 2分 |
 | 接続しても hello を送らない | その接続を切る | 10秒 |
+
+## ギャンブルとRebel Card（反逆のカード）
+
+- **Rebel Card** ＝ Void または ギャンブルを持つカード（`src/logic/rebel.ts`）。デッキは「Rebel 1枚まで」「Rebel＋聖・邪は合計3枚まで（聖・邪でもあるRebelは2枚分）」。サーバー側の検証（`validateOnlineDeck`）も同じ `validateDeck` を使う
+- **ギャンブルの判定**（`compareCards`）：Root Counter → ギャンブル → PP加算 → Void → 比較。PPが相手のLegacyと一致するときだけ、PPを加算する前にコインを3回投げ、当たりがカードのコイン数以上なら成功（コイン2＝50%、コイン3＝12.5%）。失敗はMPに関係なく負け。成功したギャンブルのPPはVoidで打ち消せない
+- **乱数の置き場所**：判定は `resolveRound` で1回だけ行う。乱数は `ctx.rng`（サーバー）なので、両者・観戦者に同じトス結果が配られる。クライアントは判定を再計算しない。結果は `result.gamble.{self,enemy}`（`viewFor` の視点変換で入れ替わる）
+- **試合ログ**：ギャンブルが発動したラウンドに `g`（例：`A+`＝席Aが成功、`B-`＝席Bが失敗）を記録する
+- **ストリート**：通常のNPCはギャンブルカードを使わない。ストリートの死神だけが REAPER ON THE STREET を必ず入れ、ギャンブルは必ず成功する（`NpcProfile.guaranteedGamble`）。REAPERはパックに入らず、未所持なら死神に勝つと必ず1枚もらえる
+- **カードデータ**：`data-pipeline/convert_master_v3.py`（確認済み＝Verifiedのカードだけ。`gambleCoin` を出力。再録の統合で消えた旧IDは `src/data/cardIdAliases.json` に出力し、所持カード・保存デッキの読み込み時に新IDへ置き換える）
 
 ## 使えるカード
 

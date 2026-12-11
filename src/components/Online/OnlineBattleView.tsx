@@ -7,6 +7,7 @@ import { PULL_UP_MS, isPullUpTappable, isPullingUp, layoutBoard, pendingLabelFor
 import { BattleBoard } from '../Battle/BattleBoard';
 import { HandSelector } from '../Battle/HandSelector';
 import { RoundResult } from '../Battle/RoundResult';
+import { useGambleGate } from '../../hooks/useGambleGate';
 import { ScoreBoard } from '../Battle/ScoreBoard';
 
 interface Props {
@@ -56,6 +57,11 @@ export function OnlineBattleView({ view, client, snapshot }: Props) {
     }
   }, [view.phase, roundCount, revealedCount]);
   const pulling = isPullingUp(view.phase, roundCount, revealedCount);
+  // ギャンブルのコイン演出が終わるまで、勝敗（盤面のスタンプ・スコア・結果バナー）を伏せる
+  const gate = useGambleGate(view.phase === 'reveal' && !pulling ? view.lastRound : null, roundCount);
+  const lastScored = view.rounds[view.rounds.length - 1];
+  const heldRoundIsScored =
+    gate.held && !!view.lastRound && !!lastScored && lastScored.selfCard.instanceId === view.lastRound.selfCard.instanceId && lastScored.enemyCard.instanceId === view.lastRound.enemyCard.instanceId;
 
   const enemyName = view.enemyPlayer?.name ?? '相手';
   const pickSeconds = useCountdownSeconds(snapshot.timers?.pickDeadlineAt, client);
@@ -84,7 +90,7 @@ export function OnlineBattleView({ view, client, snapshot }: Props) {
 
   return (
     <div className="flex flex-col gap-4">
-      <ScoreBoard state={{ rounds: view.rounds, isSuddenDeath: view.isSuddenDeath, npc: { name: enemyName } }} selfName={view.selfPlayer?.name ?? 'あなた'} />
+      <ScoreBoard state={{ rounds: heldRoundIsScored ? view.rounds.slice(0, -1) : view.rounds, isSuddenDeath: view.isSuddenDeath, npc: { name: enemyName } }} selfName={view.selfPlayer?.name ?? 'あなた'} />
 
       <BattleBoard
         board={layout.board}
@@ -93,6 +99,7 @@ export function OnlineBattleView({ view, client, snapshot }: Props) {
         pendingLabel={pendingLabel}
         onPullUp={decide}
         pullUpSides="self"
+        gate={gate}
       />
 
       {pulling && (
@@ -140,6 +147,7 @@ export function OnlineBattleView({ view, client, snapshot }: Props) {
             isFinalStep={isFinalStep}
             nextLabel={view.selfHasAcked ? `${enemyName}の確認待ち…` : undefined}
             nextDisabled={view.selfHasAcked}
+            gate={gate}
           />
           {revealSeconds !== null && <p className="text-center text-[11px] text-zinc-500">あと {revealSeconds} 秒で自動的に進みます</p>}
         </div>

@@ -377,7 +377,10 @@ test('flipResult(compareCards(a, b)) は、全カードの組み合わせで com
   let checked = 0;
   for (const a of CARD_POOL) {
     for (const b of CARD_POOL) {
-      assert.deepEqual(flipResult(compareCards(a, b)), compareCards(b, a), `${a.id} vs ${b.id}`);
+      // ギャンブルのトスは乱数を使うので、同じ乱数列を渡して比べる（両者が同時にギャンブルする組み合わせは現在のカードに無い）
+      const rngA = seededRandom(7);
+      const rngB = seededRandom(7);
+      assert.deepEqual(flipResult(compareCards(a, b, { rng: rngA })), compareCards(b, a, { rng: rngB }), `${a.id} vs ${b.id}`);
       checked++;
     }
   }

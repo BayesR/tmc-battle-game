@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import type { DeckCard } from '../../types/card';
 import { LEGACY_COLOR, hexToRgba, potentialLegacyColor, holoGlowColor } from '../../data/legacyTheme';
 import { rarityEffectClass } from '../common/RarityEffects';
+import { RebelMark } from '../common/RebelMark';
 
 interface Props {
   card: DeckCard;
@@ -122,25 +123,7 @@ export function HandCardView({ card, selected, disabled, stampText, stampColor, 
       </div>
 
       {/* 右端中央：Void */}
-      {card.hasVoid && (
-        <span
-          className="absolute inline-flex items-center justify-center rounded-full border-2 font-black text-white"
-          style={{
-            top: '50%',
-            right: 4,
-            transform: 'translateY(-50%)',
-            width: 20,
-            height: 20,
-            fontSize: 12,
-            background: '#c026d3',
-            borderColor: 'rgba(255,255,255,0.6)',
-            boxShadow: '0 1px 4px rgba(0,0,0,0.5)',
-          }}
-          title="Void"
-        >
-          V
-        </span>
-      )}
+      <RebelMark card={card} width={width} />
 
       {/* 左下：PP */}
       <div className="absolute flex flex-col gap-1" style={{ bottom: 5, left: 5 }}>

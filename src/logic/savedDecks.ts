@@ -1,3 +1,5 @@
+import { migrateCardIds } from './cardIdAliases';
+
 const SAVED_DECKS_KEY = 'tmc_battle_game_saved_decks';
 
 export interface SavedDeck {
@@ -16,7 +18,8 @@ export function loadSavedDecks(): SavedDeck[] {
     const raw = window.localStorage.getItem(SAVED_DECKS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map((d: SavedDeck) => (Array.isArray(d.cardIds) ? { ...d, cardIds: migrateCardIds(d.cardIds) } : d));
   } catch {
     return [];
   }

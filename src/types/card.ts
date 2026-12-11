@@ -2,7 +2,7 @@
  * カードデータ構造の型定義
  * ------------------------------------------------------------------
  * 既存の TMC Battle Simulator（5×5総当たりマトリクス版）と共通のデータ構造。
- * `TMC_NPC_CardPool.xlsx`（convert_master.py の出力）をそのまま読み込む前提。
+ * `TMC_NPC_CardPool.xlsx`（data-pipeline/convert_master_v3.py の出力）をそのまま読み込む前提。
  *
  * Phase 2以降で列が増える見込み（ストーリー用NPC名・テーマLegacy・
  * 性格タグ・カード解放フラグ等）のため、CardMaster は横に拡張しやすいよう
@@ -27,7 +27,7 @@ export type NpcLevel = 'Lv1' | 'Lv2' | 'Lv3' | 'Lv4' | 'Lv5';
 
 export const NPC_LEVELS: NpcLevel[] = ['Lv1', 'Lv2', 'Lv3', 'Lv4', 'Lv5'];
 
-/** レアリティ→NPCレベルの暫定マッピング（convert_master.py と揃えてある） */
+/** レアリティ→NPCレベルの暫定マッピング（data-pipeline/convert_master_v3.py と揃えてある） */
 export const RARITY_TO_LEVEL: Record<Rarity, NpcLevel> = {
   N: 'Lv1',
   R: 'Lv2',
@@ -50,6 +50,11 @@ export interface CardMaster {
   /** 常に3枠固定。同一カード内で同じLegacyは重複不可（データ制約） */
   potentialPoints: [PotentialPoint, PotentialPoint, PotentialPoint];
   hasVoid: boolean;
+  /**
+   * ギャンブルのコインの数（2または3）。ギャンブルを持たないカードは 0（古いデータでは未定義）。
+   * 判定時にコインを3回投げ、表裏を当てた回数がこの数以上なら成功。
+   */
+  gambleCoin?: number;
   rarity: Rarity;
   suggestedNpcLevel: NpcLevel;
   /** バトルストリート用の独自レアリティ（N〜SSSURの7段階。手動でリスト化・割り当て済み） */

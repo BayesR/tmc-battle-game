@@ -52,7 +52,8 @@ tmc-battle-game/
     │
     ├── logic/                     # ★UIに依存しない純粋ロジック（テストしやすい設計）
     │   ├── compareCards.ts         # 勝敗判定（Root Counter→PP→Void→比較）
-    │   ├── deckRules.ts             # BATTLE RULES（聖・邪・Void計3枚／MP合計15以下）
+    │   ├── deckRules.ts             # BATTLE RULES（Rebel1枚まで・Rebel＋聖・邪は計3枚／MP合計15以下）
+    │   ├── rebel.ts                 # Rebel Card（Void・ギャンブル）の判定と、デッキ上の数え方
     │   ├── npcDeckGenerator.ts      # NPCレベル別デッキ自動抽選・NPCレベルプロファイル
     │   ├── savedDecks.ts             # 自分のデッキの保存・読み込み（localStorage）
     │   └── battleEngine.ts          # 5戦＋サドンデスのフローを管理するReducer
@@ -99,10 +100,10 @@ tmc-battle-game/
 - **ストーリーモード（Phase 3）**：`NpcProfile` に `storyNpcId` 等を足し、
   `npcDeckGenerator.ts` の代わりに「固定デッキ＋テーマLegacy」を返す関数を用意すれば
   `DeckBuilderScreen` / `BattleScreen` 側の変更はほぼ不要です。
-- **カードマスターデータの更新**：`convert_master.py` を再実行して
-  `TMC_NPC_CardPool.xlsx` を作り直し、シートを新しいJSONに変換して
-  `src/data/cardPool.json` を差し替えれば反映されます（列を増やす場合も
-  `CardMaster` 型に追記するだけで済むようにしてあります）。
+- **カードマスターデータの更新**：データベースの「10_CardMaster」をCSVで書き出し、
+  `python3 data-pipeline/convert_master_v3.py <CSV> src/data/cardPool.json` を実行すると
+  `src/data/cardPool.json`（と、統合された旧IDの対応表 `cardIdAliases.json`）が作り直されます。
+  Verified が TRUE の行だけが取り込まれます。列を増やす場合は `CardMaster` 型に追記するだけで済みます。
 
 ## カードデザイン・対戦盤面（UI改訂）
 
@@ -181,9 +182,8 @@ Lv1=フードを被った人／Lv2=甲冑の騎士／Lv3=ドラゴン顔のヒ�
 - **カードプール更新（245種類、旧238から+7）**：最新の `TMC_Database_-_10_CardMaster-2.csv` を反映。
   新しく `tmc-battle-gameRarity`（N/R/SR/UR/SUR/SSUR/SSSUR の7段階、バトルストリート用の独自レアリティ）
   列が追加され、既に手動で全カード分記入済みだったため、`CardMaster.battleStreetRarity` として
-  そのまま取り込んである。変換スクリプトは `data-pipeline/convert_master_v2.py`（実行結果は
-  同フォルダの `TMC_NPC_CardPool_v2.xlsx`）。今後CSVが更新された場合も、このスクリプトを
-  再実行するだけで反映できる。
+  そのまま取り込んである。変換スクリプトは現在 `data-pipeline/convert_master_v3.py`（v2からの変更点は
+  スクリプト冒頭に記載）。今後CSVが更新された場合も、このスクリプトを再実行するだけで反映できる。
 - **NPCレベル別デッキ生成**：245枚に更新後も、Lv1〜4それぞれ200回の自動生成テストで
   100%成功・全制約クリアを再確認済み。
 - **バトルストリート用アセット**：`assets/battlestreet/` に格納。
