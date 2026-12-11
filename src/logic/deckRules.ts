@@ -1,12 +1,15 @@
 import type { CardMaster } from '../types/card';
+import { isRebel, restrictedTotal } from './rebel';
 
 /** 1デッキの必要枚数（Phase 1固定。将来ルール可変にする場合はここを起点に拡張） */
 export const DECK_SIZE = 5;
 
-/** 聖・邪・Void 合計の上限枚数 */
+/** Rebel（Void・ギャンブル）と聖・邪の合計の上限（聖・邪でもあるRebelは2枚分） */
 export const RESTRICTED_TOTAL_LIMIT = 3;
-/** Void自体の上限枚数（RESTRICTED_TOTAL_LIMIT の内数） */
-export const VOID_LIMIT = 1;
+/** Rebel Card（Void・ギャンブル）の上限枚数 */
+export const REBEL_LIMIT = 1;
+/** 旧名（Voidだけだった頃の名前）。REBEL_LIMIT と同じ */
+export const VOID_LIMIT = REBEL_LIMIT;
 /** Monster Pride合計の上限 */
 export const MONSTER_PRIDE_TOTAL_LIMIT = 15;
 
@@ -14,7 +17,10 @@ export interface DeckValidationResult {
   isValid: boolean;
   errors: string[];
   monsterPrideTotal: number;
-  restrictedCount: number; // 聖・邪・Void の合計（重複カードは1枚として数える）
+  restrictedCount: number; // Rebel＋聖・邪の合計（聖・邪でもあるRebelは2として数える）
+  /** Rebel Card（Void・ギャンブル）の枚数 */
+  rebelCount: number;
+  /** Voidを持つカードの枚数 */
   voidCount: number;
 }
 
@@ -22,7 +28,8 @@ export interface DeckValidationResult {
  * デッキ構築ルールの検証（プレイヤー・NPC共通で使用）
  *
  * BATTLE RULES:
- * 1. 聖・邪・Voidは1デッキ合計3枚（Void1枚）
+ * 1. Rebel Card（Void・ギャンブル）は1デッキ1枚まで。Rebelと聖・邪は合計3枚まで
+ *    （聖・邪でもあるRebelは2枚として数える）
  * 2. Monster Pride合計は1デッキ15以下
  * 3. 同一カード内でPotential Pointの重複Legacy不可 → これはカードデータ自体の制約
  *    （カードマスターの時点で保証されている前提のため、ここではデッキ内の
@@ -42,27 +49,25 @@ export function validateDeck(cards: CardMaster[]): DeckValidationResult {
     );
   }
 
-  // 聖・邪・Void はカード単位で重複カウントしない（例：邪 かつ Void の1枚は1枚として数える）
-  const restrictedCards = cards.filter(
-    (c) => c.legacy === '聖' || c.legacy === '邪' || c.hasVoid
-  );
-  const restrictedCount = restrictedCards.length;
+  const restrictedCount = restrictedTotal(cards);
   if (restrictedCount > RESTRICTED_TOTAL_LIMIT) {
     errors.push(
-      `聖・邪・Voidのカードは合計${RESTRICTED_TOTAL_LIMIT}枚までです（現在${restrictedCount}枚）`
+      `Rebel・聖・邪のカードは合計${RESTRICTED_TOTAL_LIMIT}枚までです（現在${restrictedCount}枚。聖・邪のRebelは2枚分）`
     );
   }
 
-  const voidCount = cards.filter((c) => c.hasVoid).length;
-  if (voidCount > VOID_LIMIT) {
-    errors.push(`Voidを持つカードは${VOID_LIMIT}枚までです（現在${voidCount}枚）`);
+  const rebelCount = cards.filter(isRebel).length;
+  if (rebelCount > REBEL_LIMIT) {
+    errors.push(`Rebel Card（Void・ギャンブル）は${REBEL_LIMIT}枚までです（現在${rebelCount}枚）`);
   }
+  const voidCount = cards.filter((c) => c.hasVoid).length;
 
   return {
     isValid: errors.length === 0,
     errors,
     monsterPrideTotal,
     restrictedCount,
+    rebelCount,
     voidCount,
   };
 }

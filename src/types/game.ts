@@ -1,5 +1,17 @@
 import type { DeckCard, NpcLevel } from './card';
 
+/** ギャンブルの1回分の結果（コイン3回投げ） */
+export interface GambleOutcome {
+  /** カードに書かれたコインの数（必要な当たり数） */
+  coin: number;
+  /** 3回のコイントスの結果（true = 当たり） */
+  tosses: boolean[];
+  hits: number;
+  success: boolean;
+  /** ストリートの死神など、必ず成功する設定で成功させた場合 */
+  guaranteed?: boolean;
+}
+
 /** 1枚対1枚の勝敗判定結果（既存シミュレーターの compareCards と同じ形） */
 export type RoundWinner = 'self' | 'enemy' | 'draw';
 
@@ -14,6 +26,8 @@ export interface CompareResult {
   selfVoidNullifiedEnemyBonus: boolean;
   /** 相手のVoidで「自分のPP加算」を無効化されたか */
   enemyVoidNullifiedSelfBonus: boolean;
+  /** ギャンブルが発動した場合の結果（発動した側だけ入る） */
+  gamble?: { self?: GambleOutcome; enemy?: GambleOutcome };
 }
 
 /** 1ラウンドの記録（デッキ構築画面・対戦画面・結果画面で共通利用） */
@@ -36,6 +50,8 @@ export interface NpcProfile {
   level: NpcLevel;
   /** Phase 2以降：'random'（今は常にrandom）｜ 'loose' | 'clever' | 'aggressive' */
   personality: 'random';
+  /** ストリートの死神：ギャンブルが発動したら必ず成功する */
+  guaranteedGamble?: boolean;
 }
 
 /** 対戦全体（5戦＋必要ならサドンデス）の状態 */

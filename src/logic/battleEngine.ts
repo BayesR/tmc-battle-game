@@ -1,6 +1,7 @@
 import type { DeckCard, Legacy } from '../types/card';
 import type { MatchState, NpcProfile, RoundRecord, RoundWinner } from '../types/game';
-import { compareCards } from './compareCards';
+import { compareCards, type CompareOptions } from './compareCards';
+import { decideAfterReveal } from './matchRules';
 import { NPC_LEVEL_PROFILE, reaperBiasedOrder } from './npcDeckGenerator';
 
 /**
@@ -25,6 +26,12 @@ export type MatchAction =
   | { type: 'PULL_UP' }
   | { type: 'NEXT' };
 
+/** Lv3・Lv4の初手の候補に加えるMP（必須MPとVoidに加えて、MP4のカードも初手に出す可能性がある） */
+const OPENING_EXTRA_MP = 4;
+
+/** NPCの出すカードを選ぶ時の「読み」用の判定。コイントスは行わず、ギャンブルは成功する前提で見積もる */
+const AI_ESTIMATE: CompareOptions = { rng: () => 0 };
+
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -38,7 +45,7 @@ function shuffle<T>(arr: T[]): T[] {
  * NPCが出すカードを選ぶ処理。
  * options.level に応じたプロファイルのplayStyleに従う：
  *   'random'：完全ランダム（Lv1・Lv2）
- *   'openSpecialThenRandom'：初手はMP指定／Voidカードからランダム、以降はランダム（Lv3）
+ *   'openSpecialThenRandom'：初手はMP指定／MP4／Voidカードからランダム、以降はランダム（Lv3）
  *   'openSpecialThenMatchup'：初手は同様、以降は自分（プレイヤー）の既出Legacyを予測し、
  *     そのLegacyに対してPPで有利なカードを優先する（Lv4）
  *   'reaperAI'：初手は完全ランダム。初手で負けた場合のみ、2戦目はプレイヤーが1戦目に出した
@@ -85,7 +92,7 @@ function pickSuddenDeathCard(remaining: DeckCard[], options: PickEnemyCardOption
   for (const candidate of remaining) {
     let winCount = 0;
     for (const playerCard of possiblePlayerCards) {
-      if (compareCards(playerCard, candidate).winner === 'enemy') winCount++;
+      if (compareCards(playerCard, candidate, AI_ESTIMATE).winner === 'enemy') winCount++;
     }
     const rate = winCount / possiblePlayerCards.length;
     if (rate > bestRate) {
@@ -113,9 +120,9 @@ function pickEnemyCard(remaining: DeckCard[], options: PickEnemyCardOptions = {}
       // 初手で負けた（＝プレイヤーが勝った）場合のみ、プレイヤーの初手カードに対して
       // 必ず勝てるカードを2戦目に出す（勝てるカードがなければ引き分けられるカードで応戦）
       const benchmark = options.firstRoundSelfCard;
-      const winners = remaining.filter((c) => compareCards(benchmark, c).winner === 'enemy');
+      const winners = remaining.filter((c) => compareCards(benchmark, c, AI_ESTIMATE).winner === 'enemy');
       if (winners.length > 0) return reaperBiasedOrder(winners)[0];
-      const drawers = remaining.filter((c) => compareCards(benchmark, c).winner === 'draw');
+      const drawers = remaining.filter((c) => compareCards(benchmark, c, AI_ESTIMATE).winner === 'draw');
       if (drawers.length > 0) return reaperBiasedOrder(drawers)[0];
       // 勝ち・引き分けどちらも作れない場合の最終手段：最も強い（MPが高い）カード
       const sorted = [...remaining].sort((a, b) => b.monsterPride - a.monsterPride);
@@ -141,7 +148,8 @@ function pickEnemyCard(remaining: DeckCard[], options: PickEnemyCardOptions = {}
 
   if (playStyle === 'openSpecialThenRandom' || playStyle === 'openSpecialThenMatchup') {
     if (options.isFirstMove) {
-      const specialMPs = (profile?.requireMP ?? []).flatMap((r) => (Array.isArray(r) ? r : [r]));
+      // 初手の候補：必須MP（Lv3は5・1、Lv4は5か6・1）とVoid、それにMP4（Lv3・Lv4共通）
+      const specialMPs = [...(profile?.requireMP ?? []).flatMap((r) => (Array.isArray(r) ? r : [r])), OPENING_EXTRA_MP];
       const specialCards = remaining.filter((c) => specialMPs.includes(c.monsterPride) || c.hasVoid);
       if (specialCards.length > 0) {
         return specialCards[Math.floor(Math.random() * specialCards.length)];
@@ -179,18 +187,6 @@ export function createInitialMatchState(): MatchState {
     lastRound: null,
     matchWinner: null,
   };
-}
-
-function tallyWins(rounds: RoundRecord[]): { self: number; enemy: number; draw: number } {
-  return rounds.reduce(
-    (acc, r) => {
-      if (r.result.winner === 'self') acc.self += 1;
-      else if (r.result.winner === 'enemy') acc.enemy += 1;
-      else acc.draw += 1;
-      return acc;
-    },
-    { self: 0, enemy: 0, draw: 0 }
-  );
 }
 
 export function matchReducer(state: MatchState, action: MatchAction): MatchState {
@@ -255,7 +251,8 @@ export function matchReducer(state: MatchState, action: MatchAction): MatchState
           cyclePlayedCountFallback > 0 ? state.suddenDeathRounds.slice(-cyclePlayedCountFallback).map((r) => r.selfCard) : [],
       };
       const enemyCard = state.pendingEnemyCard ?? pickEnemyCard(state.enemyRemaining, fallbackOptions);
-      const result = compareCards(selfCard, enemyCard);
+      // ギャンブルのコイントスはここで行う。ストリートの死神（guaranteedGamble）は発動したら必ず成功する
+      const result = compareCards(selfCard, enemyCard, { guaranteedGamble: { enemy: state.npc.guaranteedGamble === true } });
 
       const roundIndex = state.isSuddenDeath
         ? state.suddenDeathRounds.length
@@ -286,54 +283,40 @@ export function matchReducer(state: MatchState, action: MatchAction): MatchState
     case 'NEXT': {
       if (state.phase !== 'reveal') return state;
 
-      // --- サドンデス中：決着がついていればそこで試合終了 ---
-      if (state.isSuddenDeath) {
-        const decided = state.lastRound && state.lastRound.result.winner !== 'draw';
-        if (decided) {
+      // 進行ルール（5戦→集計→サドンデス突入・再開）は matchRules.ts の共通ロジックで決める
+      const decision = decideAfterReveal({
+        isSuddenDeath: state.isSuddenDeath,
+        normalRounds: state.rounds,
+        lastRoundWinner: state.lastRound ? state.lastRound.result.winner : null,
+        selfRemainingCount: state.selfRemaining.length,
+        enemyRemainingCount: state.enemyRemaining.length,
+      });
+
+      switch (decision.kind) {
+        case 'match-over':
+          return { ...state, phase: 'match-over', matchWinner: decision.winner };
+        case 'next-round':
+          return { ...state, phase: 'select' };
+        case 'start-sudden-death':
+          // 同数 → サドンデス突入（同じ5枚の手札に戻す＝盤面クリア）
           return {
             ...state,
-            phase: 'match-over',
-            matchWinner: state.lastRound!.result.winner,
+            isSuddenDeath: true,
+            phase: 'select',
+            selfRemaining: shuffle(state.selfHand),
+            enemyRemaining: shuffle(state.enemyHand),
+            board: [],
           };
-        }
-        // まだ決着していない場合、この周回のカードが残っていれば選択画面へ
-        if (state.selfRemaining.length > 0 && state.enemyRemaining.length > 0) {
-          return { ...state, phase: 'select' };
-        }
-        // 同じ5枚を使い切ってなお全て引き分け → 同じ手札でもう一度サドンデス（盤面もクリア）
-        return {
-          ...state,
-          phase: 'select',
-          selfRemaining: shuffle(state.selfHand),
-          enemyRemaining: shuffle(state.enemyHand),
-          board: [],
-        };
+        case 'restart-sudden-death':
+          // 同じ5枚を使い切ってなお全て引き分け → 同じ手札でもう一度サドンデス（盤面もクリア）
+          return {
+            ...state,
+            phase: 'select',
+            selfRemaining: shuffle(state.selfHand),
+            enemyRemaining: shuffle(state.enemyHand),
+            board: [],
+          };
       }
-
-      // --- 通常5戦中 ---
-      if (state.rounds.length < 5) {
-        return { ...state, phase: 'select' };
-      }
-
-      // 5戦終了 → 勝敗数を集計
-      const tally = tallyWins(state.rounds);
-      if (tally.self !== tally.enemy) {
-        return {
-          ...state,
-          phase: 'match-over',
-          matchWinner: tally.self > tally.enemy ? 'self' : ('enemy' as RoundWinner),
-        };
-      }
-
-      // 同数 → サドンデス突入（同じ5枚の手札に戻す＝盤面クリア）
-      return {
-        ...state,
-        isSuddenDeath: true,
-        phase: 'select',
-        selfRemaining: shuffle(state.selfHand),
-        enemyRemaining: shuffle(state.enemyHand),
-        board: [],
-      };
     }
 
     default:

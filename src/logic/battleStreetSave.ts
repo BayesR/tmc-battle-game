@@ -1,5 +1,6 @@
 import type { CardMaster } from '../types/card';
 import { validateDeck } from './deckRules';
+import { migrateCardIds } from './cardIdAliases';
 
 const BATTLE_STREET_SAVE_KEY = 'tmc_battle_street_save';
 const STARTER_BADGES = 2;
@@ -45,7 +46,7 @@ export function loadBattleStreetSave(pool: CardMaster[]): BattleStreetSave {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (typeof parsed.badges === 'number' && Array.isArray(parsed.ownedCardIds)) {
-        return parsed;
+        return { ...parsed, ownedCardIds: migrateCardIds(parsed.ownedCardIds) };
       }
     }
   } catch {

@@ -4,6 +4,7 @@ import type { RoundEffect } from '../../logic/battleEffects';
 import { LEGACY_COLOR, hexToRgba, potentialLegacyColor, holoGlowColor } from '../../data/legacyTheme';
 import { LegacyBadge } from './LegacyBadge';
 import { rarityEffectClass } from './RarityEffects';
+import { RebelMark } from './RebelMark';
 
 interface Props {
   card: CardMaster;
@@ -19,6 +20,8 @@ interface Props {
   stampColor?: string;
   /** 対戦演出（雷／Root Counterの光／切り裂き爪）。1回きりで自動的に消える */
   roundEffect?: RoundEffect;
+  /** ギャンブルのコインを投げている最中（金色の脈動する光で縁取る） */
+  gambleGlow?: boolean;
   onClick?: () => void;
 }
 
@@ -58,6 +61,7 @@ export function CardView({
   stampText,
   stampColor,
   roundEffect,
+  gambleGlow,
   onClick,
 }: Props) {
   const width = CARD_WIDTH[size];
@@ -229,26 +233,8 @@ export function CardView({
         </span>
       </div>
 
-      {/* 右端中央：Void（ある場合のみ、「V」の丸バッジで表示） */}
-      {card.hasVoid && (
-        <span
-          className="absolute inline-flex items-center justify-center rounded-full border-2 font-black text-white"
-          style={{
-            top: '50%',
-            right: 4,
-            transform: 'translateY(-50%)',
-            width: Math.max(18, width * 0.22),
-            height: Math.max(18, width * 0.22),
-            fontSize: Math.max(11, width * 0.14),
-            background: '#c026d3',
-            borderColor: 'rgba(255,255,255,0.6)',
-            boxShadow: '0 1px 4px rgba(0,0,0,0.5)',
-          }}
-          title="Void"
-        >
-          V
-        </span>
-      )}
+      {/* 右端中央：Rebel Card（Void は「V」、ギャンブルは「777」＋コイン数） */}
+      <RebelMark card={card} width={width} />
 
       {/* 左下：Potential Point（「Legacy+数値」表記。邪は白文字で視認性を確保） */}
       <div className="absolute flex flex-col gap-1" style={{ bottom: 5, left: 5 }}>
@@ -316,6 +302,8 @@ export function CardView({
           </span>
         </div>
       )}
+
+      {gambleGlow && <div className="tmc-effect-gamble" />}
 
       {/* 対戦演出（1回きり）：雷／Root Counterの光／切り裂き爪 */}
       {roundEffect === 'lightning' && (

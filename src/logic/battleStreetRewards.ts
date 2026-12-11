@@ -1,6 +1,12 @@
 import type { CardMaster, BattleStreetRarity } from '../types/card';
+import { REAPER_CARD_ID } from './rebel';
 
 export const PACK_COST = 5;
+
+/** パック・通常の報酬には REAPER ON THE STREET を出さない（入手方法は「ストリートの死神に勝つ」だけ） */
+function withoutReaper(pool: CardMaster[]): CardMaster[] {
+  return pool.filter((c) => c.id !== REAPER_CARD_ID);
+}
 
 function pickUnownedByTier(pool: CardMaster[], ownedIds: string[], tier: BattleStreetRarity): CardMaster | null {
   const candidates = pool.filter((c) => c.battleStreetRarity === tier && !ownedIds.includes(c.id));
@@ -12,7 +18,7 @@ function pickRandomFrom(arr: CardMaster[]): CardMaster {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-/** 確定枠：未所持のR/SRから、R80%・SR20%の重みでランダムに1枚選ぶ（両方コンプ済みならノーマルへ） */
+/** 確定枠：未所持のR/SRから、R90%・SR10%の重みでランダムに1枚選ぶ（両方コンプ済みならノーマルへ） */
 function fallbackWeightedRSR(pool: CardMaster[], ownedIds: string[]): CardMaster {
   const primaryTier: BattleStreetRarity = Math.random() < 0.9 ? 'R' : 'SR';
   const secondaryTier: BattleStreetRarity = primaryTier === 'R' ? 'SR' : 'R';
@@ -23,7 +29,7 @@ function fallbackWeightedRSR(pool: CardMaster[], ownedIds: string[]): CardMaster
   );
 }
 
-/** パックの確定枠：通常は未所持R/SR（R80%・SR20%の重み）だが、ごく低確率でUR/SUR/SSURに格上げされる */
+/** パックの確定枠：通常は未所持R/SR（R90%・SR10%の重み）だが、ごく低確率でUR/SUR/SSURに格上げされる */
 function rollPackGuaranteedSlot(pool: CardMaster[], ownedIds: string[]): CardMaster {
   const r = Math.random();
   if (r < 0.00001) return pickUnownedByTier(pool, ownedIds, 'SSUR') || fallbackWeightedRSR(pool, ownedIds);
@@ -33,7 +39,8 @@ function rollPackGuaranteedSlot(pool: CardMaster[], ownedIds: string[]): CardMas
 }
 
 /** パックを1個開封する（ノーマル4枚＋確定枠1枚の計5枚を返す） */
-export function openPack(pool: CardMaster[], ownedIds: string[]): CardMaster[] {
+export function openPack(fullPool: CardMaster[], ownedIds: string[]): CardMaster[] {
+  const pool = withoutReaper(fullPool);
   const normalPool = pool.filter((c) => c.battleStreetRarity === 'N');
   const normals = Array.from({ length: 4 }).map(() => pickRandomFrom(normalPool));
   const guaranteed = rollPackGuaranteedSlot(pool, ownedIds);
@@ -55,7 +62,8 @@ export function getRareRewardTable(bet: number): RareRewardTable {
 }
 
 /** レアキャラに勝利した際の報酬抽選（外れた場合は未所持のSR/Rを付与） */
-export function rollRareWinReward(pool: CardMaster[], ownedIds: string[], bet: number): CardMaster {
+export function rollRareWinReward(fullPool: CardMaster[], ownedIds: string[], bet: number): CardMaster {
+  const pool = withoutReaper(fullPool);
   const table = getRareRewardTable(bet);
   const r = Math.random();
   if (r < table.SSUR) {
@@ -73,6 +81,16 @@ export function rollRareWinReward(pool: CardMaster[], ownedIds: string[], bet: n
     return pickUnownedByTier(pool, ownedIds, 'UR') || fallbackWeightedRSR(pool, ownedIds);
   }
   return fallbackWeightedRSR(pool, ownedIds);
+}
+
+/**
+ * ストリートの死神に勝った時の報酬。REAPER ON THE STREET を持っていなければ必ず1枚もらえる。
+ * すでに持っている場合は、通常のレアキャラ報酬（rollRareWinReward）。
+ */
+export function rollReaperWinReward(fullPool: CardMaster[], ownedIds: string[], bet: number): CardMaster {
+  const reaper = fullPool.find((c) => c.id === REAPER_CARD_ID);
+  if (reaper && !ownedIds.includes(reaper.id)) return reaper;
+  return rollRareWinReward(fullPool, ownedIds, bet);
 }
 
 export const EAT_EVENT_SCENARIOS: string[] = [

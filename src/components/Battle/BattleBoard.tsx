@@ -3,6 +3,8 @@ import type { DeckCard } from '../../types/card';
 import type { RoundRecord } from '../../types/game';
 import { computeRoundEffects, type RoundEffect } from '../../logic/battleEffects';
 import { CardView } from '../common/CardView';
+import type { GambleGate } from '../../hooks/useGambleGate';
+import { GambleReveal } from './GambleReveal';
 
 type SlotOverride = 'up' | 'down' | undefined;
 
@@ -22,10 +24,16 @@ interface SlotProps {
   override: SlotOverride;
   onClick?: () => void;
   roundEffect?: RoundEffect;
+  /** 裏向きに置いた自分のカードに表示する文言（既定は「PULL UP」。オンライン対戦では「確定」など） */
+  pendingLabel?: string | null;
+  /** ギャンブルのコイン演出中（勝敗スタンプ・演出を伏せる） */
+  resultHeld?: boolean;
+  /** このカードがいまギャンブルのコインを投げている（光らせる） */
+  gambling?: boolean;
 }
 
 /** 盤面の1マス（表 or 裏でカード、まだ出ていなければ空き枠）。自分・相手ともに同じサイズで表示する */
-function BoardSlot({ record, side, override, onClick, roundEffect }: SlotProps) {
+function BoardSlot({ record, side, override, onClick, roundEffect, pendingLabel = 'PULL UP', resultHeld, gambling }: SlotProps) {
   // CardView内のCARD_WIDTH.boardと合わせておく（空き枠のプレースホルダー用）
   const width = BOARD_SLOT_WIDTH;
   const height = Math.round(width * 1.4);
@@ -52,7 +60,7 @@ function BoardSlot({ record, side, override, onClick, roundEffect }: SlotProps) 
 
   // 勝敗スタンプ：表向きの間だけ「WIN/LOSE/DRAW」を盤面のカードに表示する
   let stampKey: 'WIN' | 'LOSE' | 'DRAW' | null = null;
-  if (!faceDown && record.result) {
+  if (!faceDown && record.result && !resultHeld) {
     if (record.result.winner === 'draw') stampKey = 'DRAW';
     else if (side === 'enemy') stampKey = record.result.winner === 'enemy' ? 'WIN' : 'LOSE';
     else stampKey = record.result.winner === 'self' ? 'WIN' : 'LOSE';
@@ -61,8 +69,8 @@ function BoardSlot({ record, side, override, onClick, roundEffect }: SlotProps) 
 
   // 裏向きでまだPull upしていない自分側のカードには「PULL UP」を表示し、タップを促す
   const isPendingSelfCard = override === 'down' && side === 'self';
-  const stampText = stamp?.text ?? (isPendingSelfCard ? 'PULL UP' : null);
-  const stampColor = stamp?.color ?? (isPendingSelfCard ? '#fbbf24' : undefined);
+  const stampText = stamp?.text ?? (isPendingSelfCard ? pendingLabel : null);
+  const stampColor = stamp?.color ?? (isPendingSelfCard && pendingLabel ? '#fbbf24' : undefined);
 
   return (
     <CardView
@@ -71,7 +79,8 @@ function BoardSlot({ record, side, override, onClick, roundEffect }: SlotProps) 
       faceDown={faceDown}
       stampText={stampText}
       stampColor={stampColor}
-      roundEffect={roundEffect}
+      roundEffect={resultHeld ? null : roundEffect}
+      gambleGlow={gambling}
       onClick={onClick}
     />
   );
@@ -90,6 +99,15 @@ interface Props {
   pendingCards?: PendingCards | null;
   /** 裏向きに置かれたカード（自分・相手）をタップした際にPull upを実行するハンドラ */
   onPullUp?: () => void;
+  /** 裏向きに置いた自分のカードに表示する文言（既定は「PULL UP」。null なら何も表示しない） */
+  pendingLabel?: string | null;
+  /**
+   * 裏向きのカードのうち、タップで onPullUp を実行する側。既定は両方（NPC対戦・バトルストリート）。
+   * オンライン対戦では、相手側の裏向きのカードをタップしても決定されないよう、'self'（自分のカードだけ）にする
+   */
+  pullUpSides?: 'both' | 'self';
+  /** ギャンブル演出の保留状態。held の間は公開中のラウンドの勝敗を伏せ、コインを投げているカードを光らせる */
+  gate?: GambleGate;
 }
 
 /**
@@ -98,7 +116,7 @@ interface Props {
  * 自分・相手のカードは同じサイズで表示する。画面幅が足りない場合は横スクロールするが、
  * 相手列・自分列は1つの共有スクロール領域にまとめてあり、常に一緒に動く（列がずれない）。
  */
-export function BattleBoard({ board, revealIndex = -1, pendingCards = null, onPullUp }: Props) {
+export function BattleBoard({ board, revealIndex = -1, pendingCards = null, onPullUp, pendingLabel, pullUpSides = 'both', gate }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const slots: { record: SlotProps['record']; override: SlotOverride; pending: boolean }[] = Array.from({
@@ -131,6 +149,10 @@ export function BattleBoard({ board, revealIndex = -1, pendingCards = null, onPu
   // 対戦演出（雷／Root Counterの光／切り裂き爪）：直近公開中のラウンドにのみ適用される
   const roundEffects = computeRoundEffects(board, revealIndex);
 
+  // ギャンブルのコイン演出：公開中のラウンドで、まだ終わっていない側を1つずつ盤面の中央に重ねて表示する
+  const gambleOwner = gate?.active[0];
+  const gambleOutcome = gambleOwner && revealIndex >= 0 ? board[revealIndex]?.result.gamble?.[gambleOwner] : undefined;
+
   return (
     <div
       className="relative overflow-hidden rounded-2xl"
@@ -159,8 +181,11 @@ export function BattleBoard({ board, revealIndex = -1, pendingCards = null, onPu
                 record={s.record}
                 side="enemy"
                 override={s.override}
-                onClick={s.pending ? onPullUp : undefined}
+                onClick={s.pending && pullUpSides === 'both' ? onPullUp : undefined}
                 roundEffect={i === revealIndex ? roundEffects.enemy : null}
+                pendingLabel={pendingLabel}
+                resultHeld={i === revealIndex && !!gate?.held}
+                gambling={i === revealIndex && !!gate?.active.includes('enemy')}
               />
             ))}
           </div>
@@ -173,11 +198,28 @@ export function BattleBoard({ board, revealIndex = -1, pendingCards = null, onPu
                 override={s.override}
                 onClick={s.pending ? onPullUp : undefined}
                 roundEffect={i === revealIndex ? roundEffects.self : null}
+                pendingLabel={pendingLabel}
+                resultHeld={i === revealIndex && !!gate?.held}
+                gambling={i === revealIndex && !!gate?.active.includes('self')}
               />
             ))}
           </div>
         </div>
       </div>
+
+      {gambleOwner && gambleOutcome && (
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center px-3" style={{ zIndex: 20 }}>
+          <div className="pointer-events-auto" style={{ width: 'min(250px, 100%)' }}>
+            <GambleReveal
+              key={`${revealIndex}-${gambleOwner}`}
+              gamble={gambleOutcome}
+              owner={gambleOwner}
+              onDone={() => gate?.onOwnerDone(gambleOwner)}
+              overlay
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,29 +1,5 @@
 [
   {
-    "id": "C000253",
-    "name": "ACID TURTLE",
-    "legacy": "環",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": true,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
     "id": "C000238",
     "name": "ACID TURTLE",
     "legacy": "環",
@@ -43,6 +19,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000253",
+    "name": "ACID TURTLE",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -67,33 +69,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "UR"
-  },
-  {
-    "id": "C000257",
-    "name": "ALDEN BEAR",
-    "legacy": "環",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": true,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
   },
   {
     "id": "C000017",
@@ -115,9 +94,35 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "SR"
+  },
+  {
+    "id": "C000257",
+    "name": "ALDEN BEAR",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000015",
@@ -139,33 +144,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000075",
-    "name": "ANONYMOUS",
-    "legacy": "制",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "聖",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "R"
   },
   {
     "id": "C000071",
@@ -187,9 +169,60 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000075",
+    "name": "ANONYMOUS",
+    "legacy": "制",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "聖",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000511",
+    "name": "BATTLE PLANT",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000037",
@@ -211,6 +244,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -235,18 +269,19 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
-    "id": "C000196",
-    "name": "BOSSHAIR",
-    "legacy": "制",
-    "monsterPride": 2,
+    "id": "C000526",
+    "name": "BONES",
+    "legacy": "愛",
+    "monsterPride": 1,
     "potentialPoints": [
       {
-        "legacy": "環",
+        "legacy": "制",
         "value": 2.0
       },
       {
@@ -259,6 +294,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -283,6 +319,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000196",
+    "name": "BOSSHAIR",
+    "legacy": "制",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -307,6 +369,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -331,6 +394,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -355,6 +419,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -379,30 +444,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000340",
-    "name": "BUTTER SKY",
-    "legacy": "環",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -427,6 +469,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000340",
+    "name": "BUTTER SKY",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -451,30 +519,7 @@
       }
     ],
     "hasVoid": true,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000283",
-    "name": "CANDY FOX",
-    "legacy": "愛",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -499,6 +544,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000283",
+    "name": "CANDY FOX",
+    "legacy": "愛",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -523,6 +594,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -547,6 +619,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
@@ -571,6 +644,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "SR"
@@ -595,6 +669,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000329",
+    "name": "CHARLIE THE FROG",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -619,57 +719,10 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "UR"
-  },
-  {
-    "id": "C000329",
-    "name": "CHARLIE THE FROG",
-    "legacy": "環",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": true,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000104",
-    "name": "CHIHUAHUA GANG",
-    "legacy": "愛",
-    "monsterPride": 4,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
   },
   {
     "id": "C000043",
@@ -691,19 +744,20 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "SR"
   },
   {
-    "id": "C000383",
-    "name": "CHURCH & HILL BROTERS",
-    "legacy": "制",
-    "monsterPride": 2,
+    "id": "C000104",
+    "name": "CHIHUAHUA GANG",
+    "legacy": "愛",
+    "monsterPride": 4,
     "potentialPoints": [
       {
-        "legacy": "環",
-        "value": 2.0
+        "legacy": "制",
+        "value": 1.0
       },
       {
         "legacy": "未使用",
@@ -715,6 +769,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -739,19 +794,20 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
-    "id": "C000126",
-    "name": "CHURCHILL GENESIS",
-    "legacy": "聖",
-    "monsterPride": 3,
+    "id": "C000383",
+    "name": "CHURCH & HILL BROTERS",
+    "legacy": "制",
+    "monsterPride": 2,
     "potentialPoints": [
       {
-        "legacy": "邪",
-        "value": 3.0
+        "legacy": "環",
+        "value": 2.0
       },
       {
         "legacy": "未使用",
@@ -763,9 +819,10 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "R",
-    "suggestedNpcLevel": "Lv2",
-    "battleStreetRarity": "R"
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000121",
@@ -787,9 +844,35 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "SR",
-    "suggestedNpcLevel": "Lv3",
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "SUR"
+  },
+  {
+    "id": "C000126",
+    "name": "CHURCHILL GENESIS",
+    "legacy": "聖",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "邪",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
   },
   {
     "id": "C000031",
@@ -811,30 +894,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000361",
-    "name": "CHURCHLL DRAGON",
-    "legacy": "愛",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -859,6 +919,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000361",
+    "name": "CHURCHLL DRAGON",
+    "legacy": "愛",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -883,6 +969,7 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -907,6 +994,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -931,57 +1019,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000505",
-    "name": "DADDY SMITH",
-    "legacy": "愛",
-    "monsterPride": 1,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 3.0
-      },
-      {
-        "legacy": "邪",
-        "value": 3.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "SR",
-    "suggestedNpcLevel": "Lv3",
-    "battleStreetRarity": "SUR"
-  },
-  {
-    "id": "C000496",
-    "name": "DADDY SMITH",
-    "legacy": "愛",
-    "monsterPride": 1,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 3.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "R",
-    "suggestedNpcLevel": "Lv2",
-    "battleStreetRarity": "R"
   },
   {
     "id": "C000035",
@@ -1003,6 +1044,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1027,13 +1069,14 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
     "id": "C000351",
-    "name": "DADY SMITH",
+    "name": "DADDY SMITH",
     "legacy": "愛",
     "monsterPride": 3,
     "potentialPoints": [
@@ -1051,9 +1094,60 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "UR"
+  },
+  {
+    "id": "C000496",
+    "name": "DADDY SMITH",
+    "legacy": "愛",
+    "monsterPride": 1,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000505",
+    "name": "DADDY SMITH",
+    "legacy": "愛",
+    "monsterPride": 1,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 3.0
+      },
+      {
+        "legacy": "邪",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "SR",
+    "suggestedNpcLevel": "Lv3",
+    "battleStreetRarity": "SUR"
   },
   {
     "id": "C000114",
@@ -1075,6 +1169,7 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "SR"
@@ -1099,6 +1194,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1123,6 +1219,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "UR"
@@ -1147,33 +1244,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "SR"
-  },
-  {
-    "id": "C000095",
-    "name": "DING DONG",
-    "legacy": "環",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
   },
   {
     "id": "C000021",
@@ -1195,9 +1269,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000095",
+    "name": "DING DONG",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000140",
@@ -1219,6 +1319,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1243,6 +1344,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000538",
+    "name": "DONA DONA",
+    "legacy": "聖",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "邪",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1267,6 +1394,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
@@ -1291,6 +1419,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1315,6 +1444,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1339,33 +1469,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000390",
-    "name": "Dr.EARF",
-    "legacy": "制",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 2.5
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "R",
-    "suggestedNpcLevel": "Lv2",
-    "battleStreetRarity": "SR"
   },
   {
     "id": "C000226",
@@ -1387,9 +1494,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000390",
+    "name": "Dr.EARF",
+    "legacy": "制",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 2.5
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "SR"
   },
   {
     "id": "C000019",
@@ -1411,6 +1544,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1435,6 +1569,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1459,6 +1594,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1483,6 +1619,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1507,6 +1644,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1531,30 +1669,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000231",
-    "name": "FLYING TOM",
-    "legacy": "環",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1579,9 +1694,35 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000231",
+    "name": "FLYING TOM",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000331",
@@ -1603,6 +1744,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1627,6 +1769,7 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1651,30 +1794,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000212",
-    "name": "GAME BOYZ",
-    "legacy": "制",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1699,6 +1819,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000212",
+    "name": "GAME BOYZ",
+    "legacy": "制",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1723,6 +1869,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
@@ -1747,6 +1894,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1771,6 +1919,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
@@ -1795,6 +1944,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1819,9 +1969,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000540",
+    "name": "GOBLIN JOE",
+    "legacy": "邪",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "環",
+        "value": 1.0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "SR",
+    "suggestedNpcLevel": "Lv3",
+    "battleStreetRarity": "R"
   },
   {
     "id": "C000058",
@@ -1843,32 +2019,9 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000392",
-    "name": "G•BOYZ",
-    "legacy": "制",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "R",
-    "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "N"
   },
   {
@@ -1891,6 +2044,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000392",
+    "name": "G•BOYZ",
+    "legacy": "制",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "N"
@@ -1915,13 +2094,14 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
     "id": "C000343",
-    "name": "HEDORONOOWARI",
+    "name": "HEDORO NO OWARI",
     "legacy": "環",
     "monsterPride": 2,
     "potentialPoints": [
@@ -1939,13 +2119,14 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
     "id": "C000344",
-    "name": "HEDORONOOWARI",
+    "name": "HEDORO NO OWARI",
     "legacy": "環",
     "monsterPride": 3,
     "potentialPoints": [
@@ -1963,6 +2144,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -1987,6 +2169,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2011,9 +2194,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000537",
+    "name": "HORI SEN-PAI",
+    "legacy": "聖",
+    "monsterPride": 1,
+    "potentialPoints": [
+      {
+        "legacy": "邪",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000260",
@@ -2035,6 +2244,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2059,6 +2269,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2083,6 +2294,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "SUR"
@@ -2107,9 +2319,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000516",
+    "name": "INU YAHMAN",
+    "legacy": "環",
+    "monsterPride": 1,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "SR",
+    "suggestedNpcLevel": "Lv3",
+    "battleStreetRarity": "SR"
   },
   {
     "id": "C000300",
@@ -2131,6 +2369,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
@@ -2155,6 +2394,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2179,6 +2419,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2203,6 +2444,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2227,6 +2469,7 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "SR"
@@ -2251,6 +2494,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "UR",
     "suggestedNpcLevel": "Lv4",
     "battleStreetRarity": "SUR"
@@ -2275,6 +2519,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2299,6 +2544,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000007",
+    "name": "K.(Dot)",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2323,32 +2594,9 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000007",
-    "name": "K.(Dot)",
-    "legacy": "環",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
@@ -2371,6 +2619,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
@@ -2395,30 +2644,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000014",
-    "name": "KILLER FISH",
-    "legacy": "環",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2443,6 +2669,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000014",
+    "name": "KILLER FISH",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2467,6 +2719,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2491,6 +2744,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2515,8 +2769,34 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000503",
+    "name": "KING YETI",
+    "legacy": "環",
+    "monsterPride": 5,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "SR",
+    "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "R"
   },
   {
@@ -2539,33 +2819,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "SUR"
-  },
-  {
-    "id": "C000503",
-    "name": "KING YETI",
-    "legacy": "環",
-    "monsterPride": 5,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "SR",
-    "suggestedNpcLevel": "Lv3",
-    "battleStreetRarity": "R"
   },
   {
     "id": "C000207",
@@ -2587,6 +2844,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2611,6 +2869,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2635,6 +2894,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2659,6 +2919,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2683,6 +2944,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000164",
+    "name": "MAGIC THE CATHERINE",
+    "legacy": "愛",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2707,18 +2994,69 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
   },
   {
-    "id": "C000164",
+    "id": "C000518",
     "name": "MAGIC THE CATHERINE",
     "legacy": "愛",
-    "monsterPride": 3,
+    "monsterPride": 2,
     "potentialPoints": [
       {
         "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000527",
+    "name": "MAGIC THE CATHERINE",
+    "legacy": "愛",
+    "monsterPride": 5,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "SR",
+    "suggestedNpcLevel": "Lv3",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000517",
+    "name": "MANDRAKE LILY",
+    "legacy": "環",
+    "monsterPride": 4,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
         "value": 2.0
       },
       {
@@ -2731,9 +3069,10 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
+    "gambleCoin": 0,
+    "rarity": "UR",
+    "suggestedNpcLevel": "Lv4",
+    "battleStreetRarity": "UR"
   },
   {
     "id": "C000219",
@@ -2755,6 +3094,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
@@ -2779,6 +3119,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2803,6 +3144,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "SSUR"
@@ -2827,6 +3169,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
@@ -2851,6 +3194,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2875,30 +3219,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000255",
-    "name": "MINCE GUY",
-    "legacy": "環",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2923,8 +3244,34 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000255",
+    "name": "MINCE GUY",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
@@ -2947,30 +3294,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000203",
-    "name": "MOGUL",
-    "legacy": "制",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -2995,6 +3319,32 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000203",
+    "name": "MOGUL",
+    "legacy": "制",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3019,6 +3369,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3043,6 +3394,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3067,6 +3419,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3091,6 +3444,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3115,33 +3469,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000072",
-    "name": "MR.INTERNET",
-    "legacy": "制",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 2.0
-      },
-      {
-        "legacy": "聖",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "UR",
-    "suggestedNpcLevel": "Lv4",
-    "battleStreetRarity": "SUR"
   },
   {
     "id": "C000067",
@@ -3163,9 +3494,60 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000072",
+    "name": "MR.INTERNET",
+    "legacy": "制",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "聖",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "UR",
+    "suggestedNpcLevel": "Lv4",
+    "battleStreetRarity": "SUR"
+  },
+  {
+    "id": "C000514",
+    "name": "MUSHER",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000271",
@@ -3187,6 +3569,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3211,6 +3594,32 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000513",
+    "name": "NAKANO YETY",
+    "legacy": "環",
+    "monsterPride": 1,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3235,30 +3644,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000239",
-    "name": "NATURE KING",
-    "legacy": "環",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3283,9 +3669,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000239",
+    "name": "NATURE KING",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000003",
@@ -3307,54 +3719,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000360",
-    "name": "NEXT LEVEL",
-    "legacy": "愛",
-    "monsterPride": 1,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000171",
-    "name": "NEXT LEVEL",
-    "legacy": "愛",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3379,19 +3744,20 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
-    "id": "C000357",
-    "name": "NN•COOL•C",
+    "id": "C000171",
+    "name": "NEXT LEVEL",
     "legacy": "愛",
     "monsterPride": 2,
     "potentialPoints": [
       {
         "legacy": "制",
-        "value": 3.0
+        "value": 2.0
       },
       {
         "legacy": "未使用",
@@ -3403,6 +3769,57 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000360",
+    "name": "NEXT LEVEL",
+    "legacy": "愛",
+    "monsterPride": 1,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000522",
+    "name": "NIGHT NIGHT NIGHT",
+    "legacy": "愛",
+    "monsterPride": 4,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3427,9 +3844,35 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000357",
+    "name": "NN•COOL•C",
+    "legacy": "愛",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000500",
@@ -3451,8 +3894,9 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "SR",
-    "suggestedNpcLevel": "Lv3",
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
   },
   {
@@ -3475,6 +3919,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3499,6 +3944,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3523,6 +3969,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3547,6 +3994,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3571,6 +4019,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3595,6 +4044,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000521",
+    "name": "OG-CHURCHILL DRAGON",
+    "legacy": "愛",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3619,9 +4094,60 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000529",
+    "name": "OG-FIRE EAT",
+    "legacy": "制",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000535",
+    "name": "OG-GAME OVER",
+    "legacy": "制",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "聖",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "R"
   },
   {
     "id": "C000370",
@@ -3643,6 +4169,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3667,6 +4194,57 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000508",
+    "name": "OG-MASTER PEACE",
+    "legacy": "環",
+    "monsterPride": 4,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000510",
+    "name": "OG-NEW ALLIGATOR",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3691,6 +4269,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000509",
+    "name": "OG-STRONG RASTER",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3715,9 +4319,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000515",
+    "name": "OLD CAT",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "SR",
+    "suggestedNpcLevel": "Lv3",
+    "battleStreetRarity": "R"
   },
   {
     "id": "C000057",
@@ -3739,6 +4369,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3763,6 +4394,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000524",
+    "name": "ONLY BROWN",
+    "legacy": "愛",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3787,6 +4444,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3811,30 +4469,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000049",
-    "name": "PELE",
-    "legacy": "制",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3859,6 +4494,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000049",
+    "name": "PELE",
+    "legacy": "制",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3883,6 +4544,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3907,6 +4569,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3931,6 +4594,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3955,6 +4619,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -3979,6 +4644,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4003,6 +4669,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
@@ -4027,30 +4694,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000201",
-    "name": "PSYCHOHEAD HUNT",
-    "legacy": "制",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4075,6 +4719,82 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000201",
+    "name": "PSYCHOHEAD HUNT",
+    "legacy": "制",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000539",
+    "name": "PUCHCHI THE HOLY",
+    "legacy": "聖",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "邪",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000209",
+    "name": "PUNCHING NOSE",
+    "legacy": "制",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4099,30 +4819,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000209",
-    "name": "PUNCHING NOSE",
-    "legacy": "制",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 3.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4147,6 +4844,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4171,9 +4869,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000512",
+    "name": "QUICK NATURE",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000352",
@@ -4195,9 +4919,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "SUR"
+  },
+  {
+    "id": "C000541",
+    "name": "REAPER ON THE STREET",
+    "legacy": "邪",
+    "monsterPride": 4,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "環",
+        "value": 2.0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 3,
+    "rarity": "UR",
+    "suggestedNpcLevel": "Lv4",
+    "battleStreetRarity": "UR"
   },
   {
     "id": "C000268",
@@ -4219,6 +4969,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4243,30 +4994,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000364",
-    "name": "REVOLUTIONMAKER",
-    "legacy": "制",
-    "monsterPride": 4,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4291,6 +5019,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4315,33 +5044,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000272",
-    "name": "ROLLA",
-    "legacy": "愛",
-    "monsterPride": 1,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 3.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "R"
   },
   {
     "id": "C000044",
@@ -4363,6 +5069,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000272",
+    "name": "ROLLA",
+    "legacy": "愛",
+    "monsterPride": 1,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
@@ -4387,6 +5119,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "SR"
@@ -4411,32 +5144,9 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000036",
-    "name": "SCISSOR HEARTS",
-    "legacy": "愛",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
@@ -4459,19 +5169,20 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
-    "id": "C000265",
-    "name": "SEPTEMBER BOY",
+    "id": "C000036",
+    "name": "SCISSOR HEARTS",
     "legacy": "愛",
     "monsterPride": 3,
     "potentialPoints": [
       {
         "legacy": "制",
-        "value": 2.0
+        "value": 1.0
       },
       {
         "legacy": "未使用",
@@ -4483,6 +5194,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4507,9 +5219,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000265",
+    "name": "SEPTEMBER BOY",
+    "legacy": "愛",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
   },
   {
     "id": "C000497",
@@ -4531,6 +5269,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "N"
@@ -4555,6 +5294,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4579,6 +5319,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4603,6 +5344,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4627,6 +5369,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4651,6 +5394,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4675,6 +5419,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"
@@ -4699,30 +5444,7 @@
       }
     ],
     "hasVoid": true,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000254",
-    "name": "SPEAK GUY",
-    "legacy": "環",
-    "monsterPride": 3,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4747,6 +5469,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "UR"
@@ -4771,19 +5494,20 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
-    "id": "C000359",
-    "name": "SPECIAL MOTHER",
-    "legacy": "愛",
+    "id": "C000254",
+    "name": "SPEAK GUY",
+    "legacy": "環",
     "monsterPride": 3,
     "potentialPoints": [
       {
-        "legacy": "制",
-        "value": 1.0
+        "legacy": "愛",
+        "value": 2.0
       },
       {
         "legacy": "未使用",
@@ -4795,6 +5519,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4819,6 +5544,32 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000359",
+    "name": "SPECIAL MOTHER",
+    "legacy": "愛",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4843,6 +5594,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4867,6 +5619,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4891,6 +5644,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
@@ -4915,6 +5669,7 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -4939,18 +5694,19 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
   },
   {
-    "id": "C000279",
-    "name": "SUPER DAUGHITER",
-    "legacy": "愛",
-    "monsterPride": 4,
+    "id": "C000532",
+    "name": "SUNNY SCOTCH",
+    "legacy": "制",
+    "monsterPride": 3,
     "potentialPoints": [
       {
-        "legacy": "制",
+        "legacy": "環",
         "value": 1.0
       },
       {
@@ -4963,9 +5719,10 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
+    "gambleCoin": 2,
+    "rarity": "SR",
+    "suggestedNpcLevel": "Lv3",
+    "battleStreetRarity": "SR"
   },
   {
     "id": "C000100",
@@ -4987,6 +5744,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5011,6 +5769,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "SR"
@@ -5035,6 +5794,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "R"
@@ -5059,9 +5819,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "UR",
     "suggestedNpcLevel": "Lv4",
     "battleStreetRarity": "SUR"
+  },
+  {
+    "id": "C000530",
+    "name": "THE THIRD MOVEMENT",
+    "legacy": "制",
+    "monsterPride": 5,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
   },
   {
     "id": "C000258",
@@ -5083,6 +5869,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5107,6 +5894,7 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "R",
     "suggestedNpcLevel": "Lv2",
     "battleStreetRarity": "SR"
@@ -5131,6 +5919,7 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5155,6 +5944,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5179,6 +5969,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5203,6 +5994,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5227,6 +6019,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5251,30 +6044,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000334",
-    "name": "TWIST COBRA",
-    "legacy": "環",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5299,6 +6069,82 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000334",
+    "name": "TWIST COBRA",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000346",
+    "name": "TWIST COBRA",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000040",
+    "name": "UGLY MASK",
+    "legacy": "愛",
+    "monsterPride": 1,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5323,30 +6169,7 @@
       }
     ],
     "hasVoid": true,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000040",
-    "name": "UGLY MASK",
-    "legacy": "愛",
-    "monsterPride": 1,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5371,6 +6194,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5395,30 +6219,7 @@
       }
     ],
     "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000267",
-    "name": "VENUS EDITION",
-    "legacy": "愛",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "制",
-        "value": 3.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5443,6 +6244,57 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000267",
+    "name": "VENUS EDITION",
+    "legacy": "愛",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000525",
+    "name": "VERY LISTEN",
+    "legacy": "愛",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "制",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5467,6 +6319,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5491,6 +6344,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5515,6 +6369,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5539,54 +6394,7 @@
       }
     ],
     "hasVoid": true,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000371",
-    "name": "WARP BOB HEAD",
-    "legacy": "制",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000200",
-    "name": "WARP BOB HEAD",
-    "legacy": "制",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "環",
-        "value": 2.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5611,6 +6419,57 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000200",
+    "name": "WARP BOB HEAD",
+    "legacy": "制",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000371",
+    "name": "WARP BOB HEAD",
+    "legacy": "制",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "環",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5635,6 +6494,7 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5659,9 +6519,35 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000534",
+    "name": "XXX",
+    "legacy": "制",
+    "monsterPride": 4,
+    "potentialPoints": [
+      {
+        "legacy": "邪",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
   },
   {
     "id": "C000011",
@@ -5683,33 +6569,10 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
-  },
-  {
-    "id": "C000493",
-    "name": "YAHMAN NATURE",
-    "legacy": "環",
-    "monsterPride": 2,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 3.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "R",
-    "suggestedNpcLevel": "Lv2",
-    "battleStreetRarity": "R"
   },
   {
     "id": "C000090",
@@ -5731,6 +6594,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5755,6 +6619,82 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "N",
+    "suggestedNpcLevel": "Lv1",
+    "battleStreetRarity": "N"
+  },
+  {
+    "id": "C000150",
+    "name": "YAHMAN NATURE",
+    "legacy": "環",
+    "monsterPride": 3,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 2.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": true,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000493",
+    "name": "YAHMAN NATURE",
+    "legacy": "環",
+    "monsterPride": 2,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 3.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
+    "rarity": "R",
+    "suggestedNpcLevel": "Lv2",
+    "battleStreetRarity": "R"
+  },
+  {
+    "id": "C000025",
+    "name": "YEEDUS",
+    "legacy": "環",
+    "monsterPride": 4,
+    "potentialPoints": [
+      {
+        "legacy": "愛",
+        "value": 1.0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      },
+      {
+        "legacy": "未使用",
+        "value": 0
+      }
+    ],
+    "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5779,33 +6719,10 @@
       }
     ],
     "hasVoid": true,
+    "gambleCoin": 0,
     "rarity": "SR",
     "suggestedNpcLevel": "Lv3",
     "battleStreetRarity": "UR"
-  },
-  {
-    "id": "C000025",
-    "name": "YEEDUS",
-    "legacy": "環",
-    "monsterPride": 4,
-    "potentialPoints": [
-      {
-        "legacy": "愛",
-        "value": 1.0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      },
-      {
-        "legacy": "未使用",
-        "value": 0
-      }
-    ],
-    "hasVoid": false,
-    "rarity": "N",
-    "suggestedNpcLevel": "Lv1",
-    "battleStreetRarity": "N"
   },
   {
     "id": "C000077",
@@ -5827,6 +6744,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "UR",
     "suggestedNpcLevel": "Lv4",
     "battleStreetRarity": "SUR"
@@ -5851,6 +6769,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "N"
@@ -5875,6 +6794,7 @@
       }
     ],
     "hasVoid": false,
+    "gambleCoin": 0,
     "rarity": "N",
     "suggestedNpcLevel": "Lv1",
     "battleStreetRarity": "R"

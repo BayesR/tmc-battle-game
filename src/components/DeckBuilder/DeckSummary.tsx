@@ -1,5 +1,5 @@
 import type { CardMaster } from '../../types/card';
-import { DECK_SIZE, MONSTER_PRIDE_TOTAL_LIMIT, RESTRICTED_TOTAL_LIMIT, validateDeck } from '../../logic/deckRules';
+import { DECK_SIZE, MONSTER_PRIDE_TOTAL_LIMIT, REBEL_LIMIT, RESTRICTED_TOTAL_LIMIT, validateDeck } from '../../logic/deckRules';
 import { CardView } from '../common/CardView';
 
 interface Props {
@@ -28,9 +28,14 @@ export function DeckSummary({ title, selectedCards, onRemove }: Props) {
           ok={validation.monsterPrideTotal <= MONSTER_PRIDE_TOTAL_LIMIT}
         />
         <RuleStat
-          label="聖・邪・Void合計"
+          label="Rebel・聖・邪合計"
           value={`${validation.restrictedCount} / ${RESTRICTED_TOTAL_LIMIT}`}
           ok={validation.restrictedCount <= RESTRICTED_TOTAL_LIMIT}
+        />
+        <RuleStat
+          label="Rebel（Void・ギャンブル）"
+          value={`${validation.rebelCount} / ${REBEL_LIMIT}`}
+          ok={validation.rebelCount <= REBEL_LIMIT}
         />
       </div>
 

@@ -129,6 +129,19 @@ export function RarityEffectsStyle() {
         animation: tmcRootGlowFlash 0.9s ease-in-out forwards;
       }
 
+      @keyframes tmcGamblePulse {
+        0%, 100% { box-shadow: 0 0 0 2px rgba(250,204,21,0.9), 0 0 10px 2px rgba(250,204,21,0.45); }
+        50% { box-shadow: 0 0 0 3px #fde047, 0 0 22px 6px rgba(250,204,21,0.85); }
+      }
+      .tmc-effect-gamble {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 8;
+        animation: tmcGamblePulse 0.9s ease-in-out infinite;
+      }
+
       @keyframes tmcClawSlashReveal {
         0% { opacity: 0; transform: scale(0.85); }
         20% { opacity: 1; transform: scale(1.05); }
